@@ -96,10 +96,10 @@ normal floppy drives, (but this is a guess).
 ### LED's
 
 The following LEDs status signals apply
-* Green LED flashes once at startup to indicate that it has booted
-* Green LED flashes when accessing the FreHD. Includes any access including time.
+* Green LED flashes once at startup (or when SD card inserted) to indicate volume mounted
+* Green LED flashes normally during FreHD access or normal disk activity.
 * Red LED is an error or warning LED.
-* Red LED flashes when a card is inserted and no file system (FS) can be mounted
+* Red LED flashing when SD card and a file system can NOT be mounted
 * Red LED ON, indicates that it is NOT safe to remove the SD card
 * BOTH LEDs are solid ON, the emulator is in bootloader mode
 
