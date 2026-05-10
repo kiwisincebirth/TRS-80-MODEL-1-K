@@ -4,6 +4,14 @@ The following known issues were found on the specific board versions. Note: the 
 in prior versions. Typically, these issues are addressed in future versions. See the [Changelog](../CHANGELOG.md)
 for the actual changes made.
 
+## V2b
+
+### Video Sync Timing
+
+The original Design of V2 includes a completely revised Video Sync Timing circuit,
+that introduced ability to control Video positioning. After being produced the design
+was found to produce unstable video, and has been replaced in V2c
+
 ## V2a
 
 ### Clock Speed (Transition)

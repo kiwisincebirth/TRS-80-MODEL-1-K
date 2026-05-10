@@ -180,6 +180,11 @@ This design allows for calibration of both
 * the sync pulse delay (H and V position), is done via trim pots (RV4, RV5). 
 * the sync pulse duration via fixed trimming resistors (R16, and R18).  
 
+**NOTE:** _This design was changed (May 2026) to used logic gates
+for triggering H and V Sync Pulses, retaining monostable multi-vibrators
+for the sync pulse duration. This change was done for video stability
+reasons, but unfortunately at the expense of removing the position controls._ 
+
 See the Section [Video Calibration](./CONFIG.md#video-calibration) which covers this
 process to perform calibration of the video circuitry.
 

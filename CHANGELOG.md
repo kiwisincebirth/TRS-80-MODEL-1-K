@@ -1,9 +1,17 @@
 
 # Changelog
 
-## Version 2.0b (Current)
+## Version 2.0c (Current)
 
-![MainboardFront](./pcb/TRS-80-MP-FrontV2b.png)
+![MainboardFront](./pcb/TRS-80-MP-FrontV2c.png)
+
+May 2026
+
+Made a change in the video Sync generation logic to replace the triggering
+of sync pulses to be based on digital logic (AND Gates), rather than a monostable
+multi-vibrator. Noting the multi-vibrators are still used for the sync pulse length.
+
+## Version 2.0b (Past)
 
 February 2026
 

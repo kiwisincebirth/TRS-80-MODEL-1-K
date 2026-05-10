@@ -120,6 +120,7 @@ Typically, solder components in order of the lowest profile to the tallest compo
 - Jumper J18 - Should be shorted for normal CPU frequency
 - Jumper JP21, JP27 - Must be jumpered to set the main ROM Chip Type
 - Solder any [Optional Pin Headers](#optional-headers)
+- Install joining wires on the motherboard as per [Video Frequency Config](CONFIG.md#video-frequency-config)
 - Cassette Relay K1. This is an optional component
 - Power barrel Jack J11
 - RV2, RV4, RV5 Trim resistors. The alignment should be clear on the silk screen.

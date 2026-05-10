@@ -10,6 +10,7 @@ The following applies to **Version 2** of the board
 
 Configuration is provided by several jumper options:
 - JP6 - (REQUIRED) - Used to configure video output to either 50Hz or 60Hz.
+  - Note : In V2b you also need to install wire jumpers See [Video Freq Config](#video-frequency-config)
 - JP10 - Configure how character generator selects its page number (LSB), switch vs software.
   - Note : 1&2 are bridged by default, using SW13 to select the LSB char generator page
   - Note : Setting 2&3 enable software selection using (Port FF Bit 7), ignoring SW13.
@@ -62,13 +63,29 @@ Configuration is provided by several jumper options
 - J18 - Short pin to set CPU speed to Normal 1.77Mhz, or removed for 2x speed.
   - This can be routed to a switch, which could use a small capacitor to avoid bounce
 
-## Video Calibration
+## Video Frequency Config
+
+In V2c additional jumpers (wire bridges) need to be installed to set the video frequency.
+These (longer wires) were added as was difficult to add as normal traces.
+
+The following shows the connections. The connection points are labelled on the front of the PCB.
+
+| Video | Join Wire | JP 6  |
+|-------|-----------|-------|
+| NTSC  | V1 to R1  | 1 - 2 | 
+|       | V2 to R2  |       |
+| PAL   | V1 to V3  | 2 - 3 |
+|       | V2 to R4  |       |
+| Both  | H1 to C4  |       |
+|       | H2 to C5  |       |
+
+## Video Sync Calibration
 
 In Version 2 of the Model 1k the Video Sync Pulse generation is adjustable, and must be calibrated.
 This should be done during initial testing after the board has been assembled
 
-Calibration of the Horizontal and Vertical sync pulse delays (positions) is done
-via Trim potentiometers RV4 and RV, and can be done at any time.
+~~Calibration of the Horizontal and Vertical sync pulse delays (positions) is done
+via Trim potentiometers RV4 and RV, and can be done at any time.~~
 
 Calibration of the Horizontal and Vertical sync pulse durations is done by R16 & R18.
 These are parallel (to R17 R19) and are used to trim/calibrate the sync pulse durations.

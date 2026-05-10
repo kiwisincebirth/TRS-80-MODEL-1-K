@@ -1,6 +1,12 @@
 
 # Project Status
 
+## 10 May 2026
+
+Made a change in the video Sync generation logic to replace the triggering
+of sync pulses to be based on digital logic (AND Gates). rather than a monostable
+multivariator. Noting the multivariators are still used for the sync pulse length.
+
 ## 9 Feb 2026
 
 Released updates to address the CPU speed selection issue.
