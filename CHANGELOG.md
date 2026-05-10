@@ -42,7 +42,8 @@ This was a significant upgrade of V1 with some significant new features
 * [Alpha Joystick port](FEATURES.md#joystick-port) with header to connect 9 Pin DB9 Connector
 * Changed crystal oscillator to parallel resonant circuit based on 74HCU04 chip,
   which is pin compatible with a [Full Can (DIP14) oscillator](FEATURES.md#alternate-main-clock).
-* New [Video sync generation](FEATURES.md#video-sync-generation) circuit, including Horizontal and Vertical Position.
+* New [Video sync generation](FEATURES.md#video-sync-generation) circuit. ~~including Horizontal and Vertical 
+  Position.~~
 * Improved support for RGBtoHDMI by exposing HSYNC on Video DIN socket
 * Added Tim Halloran's [no-chip VBLANK modification](FEATURES.md#video-output), for improved video updating. 
 * Added Jumper (JP16) to allow main Reset button to function as full CPU reset.
@@ -59,7 +60,7 @@ This was a significant upgrade of V1 with some significant new features
 - Fixed Issue with Bus control for interrupt Mode 0 and 2 where external device places data on bus
 - Added (back) software character set control (Port FF Bit 7), as per JP board.
 - Changed meaning of SW10-SW13. Now ON => Logic 1, and OFF => 0 (rather than reverse)
-- RAM is configurable from $48k (default) down to 16k for compatability with external RAM.
+- RAM is configurable from 48k (default) down to 16k for compatability with external RAM.
 
 ### Minor Improvements  
 
