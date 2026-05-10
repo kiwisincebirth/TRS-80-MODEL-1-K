@@ -60,17 +60,23 @@ There seem to be a several of versions of `FREHD.ROM`, that offer different func
 | Version | Date     | Source                               | Supports  |
 |---------|----------|--------------------------------------|-----------|
 | 0E1Ah   | 2014 Mar | Original v2.14 from authors website  | LDOS ND80 |
-| ? (*1)  | 2016 Feb | Provided by Ian Mav - on his website | All       |
+| Note 1  | 2016 Feb | Provided by Ian Mav - on his website | All       |
 | 1009h   | 2024 Aug | Github v2.17 distribution            | LDOS ND80 |
-| 0999h   | 2024 Dec | Included with MultiDOS distribution  | All       |
+| 0999h   | 2024 Dec | Included with MultiDOS (Note 2)      | All       |
 
-The version provided by Ian M (*1) on his website has a different look and feel:
+The links for these downloads are covered in the rest of this document.
+
+#### Note 1
+
+The version provided by Ian Mav on his website has a different look and feel:
 * "FreHD" Logo has a box around it instead of an underlined Logo
 * All version info (firmware, bootloader, and ROM) has been removed.
 
-The links for these downloads are covered in the rest of this document.
+#### Note 2
+
 I would **recommend** the MultiDOS version as it is the latest, 
-has compatability with all DOS's, and displays useful version information
+has compatability with all DOS's, and displays useful version information.
+This version is also included with the TRS80GP emulator.
 
 The direct Link to download the Model 1 MultiDOS is - 
 [md5101fh.zip](https://www.trs-80.com/cgi-bin/down-sw-model1.pl?md5101fh.zip)
@@ -96,10 +102,10 @@ normal floppy drives, (but this is a guess).
 ### LED's
 
 The following LEDs status signals apply
-* Green LED flashes once at startup to indicate that it has booted
-* Green LED flashes when accessing the FreHD. Includes any access including time.
+* Green LED flashes once at startup (or when SD card inserted) to indicate volume mounted
+* Green LED flashes normally during FreHD access or normal disk activity.
 * Red LED is an error or warning LED.
-* Red LED flashes when a card is inserted and no file system (FS) can be mounted
+* Red LED flashing when SD card and a file system can NOT be mounted
 * Red LED ON, indicates that it is NOT safe to remove the SD card
 * BOTH LEDs are solid ON, the emulator is in bootloader mode
 
