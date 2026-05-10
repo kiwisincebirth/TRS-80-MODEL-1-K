@@ -10,7 +10,7 @@ The following applies to **Version 2** of the board
 
 Configuration is provided by several jumper options:
 - JP6 - (REQUIRED) - Used to configure video output to either 50Hz or 60Hz.
-  - Note : In V2b you also need to install wire jumpers See [Video Freq Config](#video-frequency-config)
+  - Note : In V2c you also need to install wire jumpers See [Video Freq Config](#video-frequency-config)
 - JP10 - Configure how character generator selects its page number (LSB), switch vs software.
   - Note : 1&2 are bridged by default, using SW13 to select the LSB char generator page
   - Note : Setting 2&3 enable software selection using (Port FF Bit 7), ignoring SW13.
