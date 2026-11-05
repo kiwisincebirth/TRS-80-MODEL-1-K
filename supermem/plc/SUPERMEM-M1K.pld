@@ -1,7 +1,7 @@
 Name     SUPERMEM-M1K ;
 PartNo   00 ;
-Date     29.09.2025 ;
-Revision 01 ;
+Date     12.12.2025 ;
+Revision 02 ;
 Designer KiwiSinceBirth ;
 Company  Individual ;
 Assembly None ;
@@ -13,6 +13,9 @@ Device   g22v10 ;
 
 Provides Super-Mem 512KB capability to TRS-80 Model 1k
 https://github.com/kiwisincebirth/TRS-80-MODEL-1-K/supermem
+
+Revision 1 - Initial Version
+Revision 2 - Added 5 bit Bank Register Support (Pin13)
 
 ===============================================================================
                                  Chip Diagram
@@ -31,7 +34,7 @@ https://github.com/kiwisincebirth/TRS-80-MODEL-1-K/supermem
                       A15 x---|9           16|---x BANK3
                  !CPU_OUT x---|10          15|---x BANK2
                   !CPU_IN x---|11          14|---x BANK0
-                      GND x---|12          13|---x
+                      GND x---|12          13|---x BANK4
                               |______________|
 
 */
@@ -47,8 +50,8 @@ PIN 9                 = A15 ; // For Low High Bank selection
 PIN 10   =  !CPU_OUT ;
 PIN 11   =  !CPU_IN ;
 
-// Memory Bank Hardware Register (14-17)
-PIN [14,17,15,16] = [BANK0..3] ;
+// Memory Bank Hardware Register (13-17)
+PIN [14,17,15,16,13] = [BANK0..4] ;
 
 // GAL OUTPUT PINS
 // ===============
@@ -86,23 +89,35 @@ VIEW_X = CPU_IN & IO_BANK_REG_ADDR ;
 //
 
 // detects valid bank number, NOT Equal to Zero,
-IS_BANK_OK = BANK0 # BANK1 # BANK2 # BANK3 ;
+IS_BANK_ZERO = ! ( BANK0 # BANK1 # BANK2 # BANK3 # BANK4 ) ; // Is first Bank (=0)
+IS_BANK_EXCL = BANK4 ; 				     // Is Excluded Bank (>15)
+IS_BANK_OK = ! ( IS_BANK_ZERO # IS_BANK_EXCL ) ;     // Is Bank OK (1 - 15)
 
 // For Hi 32K , Only pass on bank number if valid,
-// If Invalid (=0) bank number, revert to Bank 1, which is 1 for A15
-RAMA15 = A15 & ( ( IS_BANK_OK & BANK0 ) # ! IS_BANK_OK  ) ;
+// If Zero, revert to Bank 1, which is 1 for A15
+// If Excluded, revert to Bank 15, which is 1 for A15
+RAMA15 = A15 & ( ( IS_BANK_OK & BANK0 ) # IS_BANK_ZERO # IS_BANK_EXCL ) ;
 
 // For all other address lines
-// If Invalid (=0) Bank Number, revert to Bank 1, which is 0 for A16-A18
-RAMA16 = A15 & ( IS_BANK_OK & BANK1  ) ;
-RAMA17 = A15 & ( IS_BANK_OK & BANK2  ) ;
-RAMA18 = A15 & ( IS_BANK_OK & BANK3  ) ;
+// If Zero, revert to Bank 1, which is 0 for A16-A18
+// If Excluded, revert to Bank 15, which is 1 for A16-A18
+RAMA16 = A15 & ( ( IS_BANK_OK & BANK1 ) # IS_BANK_EXCL ) ;
+RAMA17 = A15 & ( ( IS_BANK_OK & BANK2 ) # IS_BANK_EXCL ) ;
+RAMA18 = A15 & ( ( IS_BANK_OK & BANK3 ) # IS_BANK_EXCL ) ;
 
 //
 // FOR 128 KB SRAM
-// REPLACE 3x terms above with the following.
+// REPLACE terms above with the following.
 //    Note:- This in not tested at this time.
 //
-// IS_BANK_OK = BANK0 # BANK1 ;
-// RAMA17 = 1 ;
-// RAMA18 = 1 ;
+// IS_BANK_EXCL = BANK2 # BANK3 # BANK4 ; // Excluded if > 128
+// RAMA17 = 'b'1 ; // typically pin 30 requires Logic 1
+// RAMA18 = 'b'1 ; // typically pin 1 requires Logic 1
+
+//
+// FOR 256 KB SRAM
+// REPLACE terms above with the following.
+//    Note:- This in not tested at this time.
+//
+// IS_BANK_EXCL = BANK3 # BANK4 ; // Excluded if > 256
+// RAMA18 = 'b'1 ; // typically pin 1 requires Logic 1
